@@ -1,0 +1,104 @@
+{
+    "geode": "6.1.0",
+    "gd": {
+        "win": "2.2091",
+        "mac": "2.2091"
+    },
+    "id": "kreongd.better-hitbox",
+    "name": "Better Hitbox",
+    "version": "v1.0.0",
+    "developer": "KreonGD",
+    "description": "Replaces Eclipses Hitbox Trail With QOLMods",
+    "dependencies": {
+        "eclipse.eclipse-menu": ">=v1.10.2"
+    },
+    "settings": {
+        "no-limit": {
+            "name": "No Limit",
+            "type": "bool",
+            "default": false
+        },
+        "positions": {
+            "name": "Stored Positions",
+            "type": "int",
+            "default": 480,
+            "min": 1,
+            "max": 99999,
+            "enable-if": "!setting:no-limit",
+            "enable-if-description": "Disable 'No Limit' To Set A Stored Position Amount"
+        },
+        "reset": {
+            "name": "Reset Positions On Death",
+            "type": "bool",
+            "default": true
+        },
+        "darken": {
+            "name": "Darken By Age",
+            "type": "bool",
+            "default": true
+        },
+        "opacity": {
+            "name": "Opacity",
+            "type": "float",
+            "default": 1.0,
+            "min": 0.0,
+            "max": 1.0
+        },
+        "thick": {
+            "name": "Thick Outline",
+            "type": "bool",
+            "default": false
+        },
+        "fill": {
+            "name": "Fill Hitboxes",
+            "type": "bool",
+            "default": false
+        },
+        "fill-opacity": {
+            "name": "Fill Opacity",
+            "type": "float",
+            "default": 1.0,
+            "min": 0.0,
+            "max": 1.0,
+            "enable-if": "setting:fill",
+            "enable-if-description": "Enable 'Fill Hitboxes' To Change Fill Opacity"
+        },
+        "click-colors": {
+            "name": "Click Colors",
+            "type": "bool",
+            "default": true
+        },
+        "press-color": {
+            "name": "Press Color",
+            "type": "color",
+            "default": "#00ff00",
+            "enable-if": "setting:click-colors",
+            "enable-if-description": "Enable 'Click Colors' To Change Press Color"
+        },
+        "release-color": {
+            "name": "Release Color",
+            "type": "color",
+            "default": "#00ffff",
+            "enable-if": "setting:click-colors",
+            "enable-if-description": "Enable 'Click Colors' To Change Release Color"
+        },
+        "hold-colors": {
+            "name": "Color While Holding",
+            "type": "bool",
+            "default": false
+        },
+        "hold-color": {
+            "name": "Hold Color",
+            "type": "color",
+            "default": "#00d200",
+            "enable-if": "setting:hold-colors",
+            "enable-if-description": "Enable 'Color While Holding' To Change Hold Color"
+        },
+        "eclipse-trail-key": {
+            "name": "Eclipse Trail Key",
+            "description": "Config Key Of Eclipse's Hitbox Trail. If Set, That Trail Is Forced Off",
+            "type": "string",
+            "default": ""
+        }
+    }
+}

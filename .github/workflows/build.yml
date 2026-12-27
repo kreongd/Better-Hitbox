@@ -1,0 +1,36 @@
+name: Build Geode Mod
+
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - "**"
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        config:
+          - target: win
+            build-type: Release
+          - target: mac
+            build-type: Release
+
+    name: Build ${{ matrix.config.target }}
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Build The Mod
+        uses: geode-sdk/build-geode-mod-docker@main
+        env:
+          SCCACHE_CACHE_MULTIARCH: "1"
+        with:
+          target: ${{ matrix.config.target }}
+          sdk: "given"
+          build-config: ${{ matrix.config.build-type }}
+          upload: true
