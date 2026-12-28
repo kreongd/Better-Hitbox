@@ -19,7 +19,8 @@ class $modify(BHPlayLayer, PlayLayer) {
     bool init(GJGameLevel* level, bool dontCreateObjects) {
         trail::detach();
         trail::clear();
-        state::hit = state::dying = false;
+
+        state::ticked = state::tickEnding = state::hit = state::dying = false;
         Settings::get().load();
 
         if (!PlayLayer::init(level, dontCreateObjects)) return false;
@@ -30,7 +31,7 @@ class $modify(BHPlayLayer, PlayLayer) {
 
     void resetLevel() {
         PlayLayer::resetLevel();
-        state::hit = state::dying = false;
+        state::ticked = state::tickEnding = state::hit = state::dying = false;
         if (Settings::get().reset) trail::clear();
     }
 

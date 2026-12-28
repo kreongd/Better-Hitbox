@@ -1,4 +1,5 @@
 #include "Settings.hpp"
+#include <algorithm>
 
 using namespace geode::prelude;
 
@@ -12,7 +13,7 @@ void Settings::load() {
     auto flag = [mod](char const* key) {
         return mod->getSettingValue<bool>(key);
     };
-    auto num = [mod](char const* key) {
+    auto number = [mod](char const* key) {
         return static_cast<float>(mod->getSettingValue<double>(key));
     };
     auto color = [mod](char const* key) {
@@ -23,11 +24,17 @@ void Settings::load() {
     noLimit = flag("no-limit");
     reset = flag("reset");
     darken = flag("darken");
+    showOuter = flag("show-outer-hitboxes");
+    showInner = flag("show-inner-hitboxes");
     clickColors = flag("click-colors");
     holdColors = flag("hold-colors");
-    opacity = num("opacity");
-    fill = flag("fill") ? num("fill-opacity") * opacity : 0.f;
+
+    opacity = std::clamp(number("opacity"), 0.0f, 1.0f);
+    fill = flag("fill")
+        ? std::clamp(number("fill-opacity"), 0.0f, 1.0f) * opacity
+        : 0.0f;
     thickness = flag("thick") ? 0.7f : 0.35f;
+
     press = color("press-color");
     release = color("release-color");
     hold = color("hold-color");

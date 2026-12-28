@@ -2,6 +2,7 @@
 #include <Geode/modify/CCScheduler.hpp>
 #include "Trail.hpp"
 #include "Settings.hpp"
+#include <algorithm>
 
 using namespace geode::prelude;
 
@@ -10,10 +11,9 @@ class $modify(BHScheduler, CCScheduler) {
     void update(float dt) {
         CCScheduler::update(dt);
 
+        Settings::get().load();
+
         auto pl = PlayLayer::get();
-        if (pl && pl->m_isPaused) {
-            Settings::get().load();
-            trail::redraw(pl);
-        }
+        if (pl && pl->m_isPaused) trail::redraw(pl);
     }
 };

@@ -6,7 +6,7 @@
     },
     "id": "kreongd.better-hitbox",
     "name": "Better Hitbox",
-    "version": "v1.0.0",
+    "version": "v1.1.0",
     "developer": "KreonGD",
     "description": "Replaces Eclipses Hitbox Trail With QOLMods",
     "dependencies": {
@@ -15,11 +15,13 @@
     "settings": {
         "no-limit": {
             "name": "No Limit",
+            "description": "WARNING Stores every recorded hitbox position without a limit. This can consume large amounts of memory and is not reccomended...",
             "type": "bool",
             "default": false
         },
         "positions": {
             "name": "Stored Positions",
+            "description": "Maximum number of recorded player positions when No Limit is disabled.",
             "type": "int",
             "default": 480,
             "min": 1,
@@ -34,6 +36,18 @@
         },
         "darken": {
             "name": "Darken By Age",
+            "type": "bool",
+            "default": true
+        },
+        "show-outer-hitboxes": {
+            "name": "Show Outer Hitboxes",
+            "description": "Shows The Outer Hitbox Of The Player",
+            "type": "bool",
+            "default": true
+        },
+        "show-inner-hitboxes": {
+            "name": "Show Inner Hitboxes",
+            "description": "Show The Smaller, Inner Hitboxes",
             "type": "bool",
             "default": true
         },
