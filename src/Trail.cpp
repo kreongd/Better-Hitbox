@@ -84,7 +84,7 @@ void trail::store(PlayerObject* player, int index) {
 
     auto& playerPoints = points[index];
     playerPoints.push_back({
-        player->getObjectRect(player->m_vehicleSize, player->m_vehicleSize);
+        player->getObjectRect(player->m_vehicleSize, player->m_vehicleSize),
         player->getObjectRect(0.3f, 0.3f),
         click
     });
