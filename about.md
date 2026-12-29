@@ -10,4 +10,4 @@ The Hitbox Trail From QOLMod Replaces Eclipses Hitbox Trail (Plus Other New Feat
 
 ## Contributions
 
-[KreonGD (Me)](mod:author.mod-id)
+[KreonGD (Me)](user:35139998)
