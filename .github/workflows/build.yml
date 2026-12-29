@@ -17,7 +17,7 @@ jobs:
             build-type: Release
           - target: mac
             build-type: Release
-
+    
     name: Build ${{ matrix.config.target }}
     runs-on: ubuntu-latest
 
@@ -44,7 +44,7 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           path: artifacts
-
+      
       - name: Merge .geode Files
         shell: bash
         run: |
@@ -64,7 +64,7 @@ jobs:
           (cd merged && zip -qr "../dist/$OUTPUT_FILE" .)
           echo "Contents Of Merged Archive"
           unzip -l "dist/$OUTPUT_FILE"
-
+      
       - name: Upload Combined .geode
         uses: actions/upload-artifact@v4
         with:

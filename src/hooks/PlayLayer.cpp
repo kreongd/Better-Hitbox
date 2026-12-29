@@ -25,8 +25,20 @@ class $modify(BHPlayLayer, PlayLayer) {
 
         if (!PlayLayer::init(level, dontCreateObjects)) return false;
         (void)m_fields.self();
-        trail::attach(this);
         return true;
+    }
+
+    void createObjectsFromSetupFinished() {
+        PlayLayer::createObjectsFromSetupFinished();
+        trail::attach(this);
+    }
+
+    void updateVisibility(float dt) override {
+        PlayLayer::updateVisibility(dt);
+
+        state::dying = state::hit;
+        state::hit = false;
+        trail::redraw(this);
     }
 
     void resetLevel() {

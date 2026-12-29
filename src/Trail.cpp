@@ -20,26 +20,6 @@ namespace {
     bool wasHolding[2] = {false, false};
     CCDrawNode* node = nullptr;
 
-    CCRect visibleArea() {
-        auto win = CCDirector::get()->getWinSize();
-        CCPoint corners[] = {
-            node->convertToNodeSpace(ccp(0, 0)),
-            node->convertToNodeSpace(ccp(win.width, 0)),
-            node->convertToNodeSpace(ccp(0, win.height)),
-            node->convertToNodeSpace(ccp(win.width, win.height))
-        };
-        float minX = corners[0].x, maxX = minX;
-        float minY = corners[0].y, maxY = minY;
-
-        for (auto const& c : corners) {
-            minX = std::min(minX, c.x);
-            maxX = std::max(maxX, c.x);
-            minY = std::min(minY, c.y);
-            maxY = std::max(maxY, c.y);
-        }
-        return CCRect(minX, minY, maxX - minX, maxY - minY);
-    }
-
     void box(CCRect const& r, ccColor4F col, float age) {
         auto const& sett = Settings::get();
 
@@ -76,9 +56,8 @@ void trail::attach(PlayLayer* layer) {
     }
 
     node->setBlendFunc({GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA});
-    layer->m_debugDrawNode->getParent()->addChild(
-        node, layer->m_debugDrawNode->getZOrder() + 1
-    );
+    node->m_bUseArea = false;
+    layer->m_debugDrawNode->getParent()->addChild(node, 1042);
 }
 
 void trail::detach() {
@@ -105,7 +84,7 @@ void trail::store(PlayerObject* player, int index) {
 
     auto& playerPoints = points[index];
     playerPoints.push_back({
-        player->getObjectRect(player->m_vehicleSize, player->m_vehicleSize),
+        player->getObjectRect(player->m_vehicleSize, player->m_vehicleSize);
         player->getObjectRect(0.3f, 0.3f),
         click
     });
@@ -122,12 +101,10 @@ void trail::redraw(PlayLayer* layer) {
 
     node->clear();
     eclipsemod::disableTrail();
-
+    
     bool dead = layer->m_player1->m_isDead || (layer->m_player2 && layer->m_player2->m_isDead);
     if (!eclipsemod::shouldShow(dead, state::dying)) return;
-
     auto const& sett = Settings::get();
-    auto view = visibleArea();
 
     //Pass 0 = Outer Boxes, Pass 1 = Small Inner Boxes
     for (int pass = 0; pass < 2; pass++) {
@@ -148,9 +125,8 @@ void trail::redraw(PlayLayer* layer) {
                 index++;
 
                 auto const& r = pass == 0 ? point.outer : point.inner;
-                if (!view.intersectsRect(r)) continue;
-
                 ccColor4F col = pass == 0 ? ccc4f(1.0f, 0.0f, 0.0f, 1.0f) : ccc4f(0.0f, 0.0f, 1.0f, 1.0f);
+                
                 if (pass == 0 && sett.clickColors) {
                     if (point.click == 1) col = sett.press;
                     else if (point.click == 2) col = sett.release;

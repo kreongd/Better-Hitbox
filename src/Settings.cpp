@@ -34,7 +34,7 @@ void Settings::load() {
         ? std::clamp(number("fill-opacity"), 0.0f, 1.0f) * opacity
         : 0.0f;
     thickness = flag("thick") ? 0.7f : 0.35f;
-
+    
     press = color("press-color");
     release = color("release-color");
     hold = color("hold-color");

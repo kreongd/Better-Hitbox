@@ -6,7 +6,7 @@
     },
     "id": "kreongd.better-hitbox",
     "name": "Better Hitbox",
-    "version": "v1.1.0",
+    "version": "v1.1.1",
     "developer": "KreonGD",
     "description": "Replaces Eclipses Hitbox Trail With QOLMods",
     "dependencies": {
@@ -112,7 +112,7 @@
             "name": "Eclipse Trail Key",
             "description": "Config Key Of Eclipse's Hitbox Trail. If Set, That Trail Is Forced Off",
             "type": "string",
-            "default": ""
+            "default": "level.showhitboxes.traillength.toggle"
         }
     }
 }
