@@ -58,6 +58,7 @@ void trail::attach(PlayLayer* layer) {
     node->setBlendFunc({GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA});
     node->m_bUseArea = false;
     layer->m_debugDrawNode->getParent()->addChild(node, 1042);
+    log::info("[TEST] Draw Node Attached");
 }
 
 void trail::detach() {
@@ -103,7 +104,17 @@ void trail::redraw(PlayLayer* layer) {
     eclipsemod::disableTrail();
     
     bool dead = layer->m_player1->m_isDead || (layer->m_player2 && layer->m_player2->m_isDead);
-    if (!eclipsemod::shouldShow(dead, state::dying)) return;
+    bool show = eclipsemod::shouldShow(dead, state::dying);
+
+    static int lastShow = -1;
+    static bool hadPoints = false;
+    bool hasPoints = !points[0].empty();
+    if (lastShow != static_cast<int>(show) || hadPoints != hasPoints) {
+        lastShow = show;
+        hadPoints = hasPoints;
+        log::info("[TEST]: show={} points={}", show, points[0].size());
+    }
+    if (!show) return;
     auto const& sett = Settings::get();
 
     //Pass 0 = Outer Boxes, Pass 1 = Small Inner Boxes

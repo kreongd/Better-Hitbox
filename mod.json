@@ -6,7 +6,7 @@
     },
     "id": "kreongd.better-hitbox",
     "name": "Better Hitbox",
-    "version": "v1.1.1",
+    "version": "v1.1.2",
     "developer": "KreonGD",
     "description": "Replaces Eclipses Hitbox Trail With QOLMods",
     "dependencies": {

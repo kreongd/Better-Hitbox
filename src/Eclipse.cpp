@@ -8,7 +8,7 @@
 using namespace geode::prelude;
 
 static bool flag(std::string_view key) {
-    return eclipse::config::get<bool>(key, false);
+    return eclipse::config::getInternal<bool>(key, false);
 }
 
 bool eclipsemod::shouldShow(bool dead, bool dying) {
@@ -21,6 +21,6 @@ bool eclipsemod::shouldShow(bool dead, bool dying) {
 void eclipsemod::disableTrail() {
     auto key = Mod::get()->getSettingValue<std::string>("eclipse-trail-key");
     if (!key.empty() && flag(key)) {
-        eclipse::config::set<bool>(key, false);
+        eclipse::config::setInternal<bool>(key, false);
     }
 }

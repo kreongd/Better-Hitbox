@@ -1,3 +1,6 @@
+# v1.1.2
+- Fixed Trail Not Showing (Again...)
+
 # v1.1.1
 - Fixed Trail Not Showing
 
